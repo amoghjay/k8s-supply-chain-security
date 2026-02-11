@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: unsigned
+  name: unsigned
+  namespace: portfolio-app
+spec:
+  containers:
+  - image: amoghjay1908/k8s-supply-chain-demo:unsigned
+    name: unsigned
+  restartPolicy: Always
