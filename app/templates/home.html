@@ -1,0 +1,254 @@
+{% extends "base.html" %}
+{% block content %}
+<section id="home" class="grid gap-6 lg:grid-cols-3" data-aos="fade-up" data-aos-duration="700">
+  <article class="hero-card lg:col-span-2">
+    <div class="grid gap-5 md:grid-cols-[1fr_180px] md:items-center">
+      <div class="hero-content">
+        <p class="section-kicker hero-kicker">Platform Engineer Portfolio</p>
+        <h2 class="hero-title hero-headline">I build cloud platforms that ship faster and fail safer.</h2>
+        <p class="hero-copy hero-subcopy">
+          From GitOps pipelines to Kubernetes reliability hardening, I turn complex infrastructure into clear,
+          reliable delivery systems with measurable impact.
+        </p>
+        <div class="hero-tags mt-4 hero-tags-row">
+          <span class="chip chip-info">Kubernetes</span>
+          <span class="chip chip-info">GitOps</span>
+          <span class="chip chip-info">CI/CD</span>
+          <span class="chip chip-info">Cloud Cost Optimization</span>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-3 hero-actions">
+          <a class="cta-btn cta-primary" href="/#projects">View Projects</a>
+          <a class="cta-btn" href="/#architecture">See Architecture</a>
+          <a class="cta-btn" href="/services">Deep Dives</a>
+          <a class="cta-btn" href="{{ profile.github }}" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="cta-btn" href="{{ profile.linkedin }}" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </div>
+      <div class="avatar-wrap hero-avatar-wrap">
+        <img src="{{ url_for('static', path='images/avatar.svg') }}" alt="Avatar illustration" class="avatar-img">
+      </div>
+    </div>
+  </article>
+  <article class="panel reveal" data-delay="90" data-aos="fade-left" data-aos-delay="120">
+    <h2 class="panel-title">Quick Snapshot</h2>
+    <div class="space-y-3">
+      <div class="service-row spotlight-card">
+        <p class="text-xs uppercase tracking-wide text-slate-400">Deploy Lead Time</p>
+        <p class="kpi-value kpi-number" data-target="2">~2 min</p>
+      </div>
+      <div class="service-row spotlight-card">
+        <p class="text-xs uppercase tracking-wide text-slate-400">Infra Cost Optimization</p>
+        <p class="kpi-value kpi-number" data-target="25">25%</p>
+      </div>
+      <div class="service-row spotlight-card">
+        <p class="text-xs uppercase tracking-wide text-slate-400">Migration Scale</p>
+        <p class="kpi-value kpi-number" data-target="200">200+</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="mt-10 reveal" data-delay="40" data-aos="fade-up">
+  <p class="section-kicker">What I Bring</p>
+  <div class="section-divider"></div>
+  <div class="grid gap-4 md:grid-cols-3">
+    {% for item in highlights %}
+      <article class="friendly-card spotlight-card" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 60 }}">
+        <div class="icon-pill icon-pill-tech">
+          <i data-lucide="{{ item.icon }}" class="h-5 w-5"></i>
+        </div>
+        <h3 class="mt-3 text-lg font-semibold">{{ item.title }}</h3>
+        <p class="mt-1 text-sm text-slate-300">{{ item.description }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="stack" class="mt-10 reveal" data-aos="fade-up">
+  <div class="mb-3 flex items-center justify-between gap-3">
+    <p class="section-kicker mb-0">Tech Stack</p>
+    <a class="inline-link" href="/about">Full stack overview →</a>
+  </div>
+  <div class="section-divider"></div>
+  <div class="stack-groups">
+    {% for group in tech_stack_groups %}
+      {% set group_idx = loop.index0 %}
+      <div class="stack-group">
+        <p class="stack-group-label">{{ group.label }}</p>
+        <div class="logo-grid">
+          {% for logo in group["items"] %}
+            <div class="logo-card spotlight-card" data-aos="fade-up" data-aos-delay="{{ (loop.index0 + (group_idx * 2)) * 20 }}">
+              <img src="{{ logo.src }}" alt="{{ logo.name }} logo" loading="lazy" class="logo-img">
+              <p class="logo-name">{{ logo.name }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="experience" class="mt-10 reveal" data-delay="60" data-aos="fade-up">
+  <p class="section-kicker">Experience Highlights</p>
+  <div class="section-divider"></div>
+  <div class="grid gap-4 lg:grid-cols-2">
+    {% for card in experience_cards %}
+      <article class="friendly-card spotlight-card" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 70 }}">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="text-sm text-slate-400">{{ card.period }}</p>
+            <h3 class="text-xl font-semibold">{{ card.company }}</h3>
+            <p class="text-sm text-sky-300">{{ card.role }}</p>
+          </div>
+          <span class="icon-pill icon-pill-tech">
+            <i data-lucide="{{ card.icon }}" class="h-5 w-5"></i>
+          </span>
+        </div>
+        <p class="mt-3 text-sm text-slate-300">{{ card.summary }}</p>
+        <p class="mt-3 inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-200">
+          <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+          {{ card.impact }}
+        </p>
+        <a class="inline-link mt-4 inline-block" href="{{ card.link }}">Explore details →</a>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="projects" class="mt-10 reveal" data-delay="80" data-aos="fade-up">
+  <div class="mb-3 flex items-center justify-between gap-3">
+    <p class="section-kicker mb-0">Featured Projects</p>
+    <a class="inline-link" href="/projects">See all projects →</a>
+  </div>
+  <div class="section-divider"></div>
+  <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+    {% for entry in projects %}
+      <article class="project-card spotlight-card" data-aos="zoom-in-up" data-aos-delay="{{ loop.index0 * 80 }}">
+        <img src="{{ entry.metadata.image }}" alt="{{ entry.metadata.title }} preview" class="project-image">
+        <div class="p-4">
+          <h3 class="text-lg font-semibold">{{ entry.metadata.title }}</h3>
+          <p class="mt-2 text-sm text-slate-300">{{ entry.metadata.summary }}</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {% for tool in entry.metadata.tech %}
+              <span class="chip">{{ tool }}</span>
+            {% endfor %}
+          </div>
+          <div class="mt-4 flex gap-3">
+            <a class="cta-btn cta-primary" href="{{ entry.metadata.github }}" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="cta-btn" href="{{ entry.metadata.demo }}" target="_blank" rel="noreferrer">Live Demo</a>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="architecture" class="mt-12 panel reveal" data-delay="100" data-aos="fade-up" x-data="{ tab: 'env' }">
+  <div class="mb-3 flex items-center justify-between gap-3">
+    <h2 class="panel-title mb-0">Control Plane Deep-Dive</h2>
+    <a class="inline-link" href="/architecture">View architecture map →</a>
+  </div>
+  <p class="mb-4 text-sm text-slate-300">
+    For engineering reviewers: current environment signals and pipeline activity.
+  </p>
+
+  <div class="tab-bar">
+    <button type="button" class="tab-btn" :class="{ 'tab-btn-active': tab === 'env' }" @click="tab = 'env'">Environment</button>
+    <button type="button" class="tab-btn" :class="{ 'tab-btn-active': tab === 'pipeline' }" @click="tab = 'pipeline'">Pipeline</button>
+    <button type="button" class="tab-btn" :class="{ 'tab-btn-active': tab === 'reliability' }" @click="tab = 'reliability'">Reliability</button>
+  </div>
+
+  <div x-show="tab === 'env'" x-transition.opacity.duration.180ms class="mt-4">
+    <div class="grid gap-3 md:grid-cols-2">
+      {% for env in env_health %}
+        <div class="service-row spotlight-card" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 50 }}">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-semibold capitalize">{{ env.name }}</h4>
+            <span class="chip chip-{{ env.status }}">{{ env.status }}</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-300">{{ env.release }} · {{ env.sync }}</p>
+          <p class="mt-1 text-xs text-slate-400">{{ env.note }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div x-show="tab === 'pipeline'" x-transition.opacity.duration.180ms class="mt-4">
+    <ol class="space-y-3">
+      {% for event in pipeline_events %}
+        <li class="timeline-row">
+          <div class="timeline-dot"></div>
+          <div>
+            <p class="text-xs uppercase tracking-wide text-sky-300">{{ event.stage }} · {{ event.time }}</p>
+            <p class="text-sm text-slate-200">{{ event.description }}</p>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+
+  <div x-show="tab === 'reliability'" x-transition.opacity.duration.180ms class="mt-4">
+    <div class="grid gap-3 md:grid-cols-2">
+      {% for entry in incidents %}
+        <div class="service-row spotlight-card">
+          <div class="flex items-start justify-between gap-3">
+            <h4 class="font-semibold">{{ entry.metadata.title }}</h4>
+            <span class="chip chip-severity-{{ entry.metadata.severity }}">{{ entry.metadata.severity }}</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-300">{{ entry.metadata.date }} · {{ entry.metadata.symptom }}</p>
+          <a class="inline-link mt-2 inline-block" href="/incidents">Read response →</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="mt-10 grid gap-8 lg:grid-cols-2">
+  <article class="panel reveal" data-delay="120" data-aos="fade-right">
+    <h2 class="panel-title">Platform Services</h2>
+    <div class="space-y-3">
+      {% for entry in services %}
+        <div class="service-row spotlight-card">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="font-semibold">{{ entry.metadata.title }}</h3>
+            <span class="chip chip-{{ entry.metadata.status }}">{{ entry.metadata.status }}</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-300">{{ entry.metadata.summary }}</p>
+          <a class="inline-link mt-2 inline-block" href="/services">Case study →</a>
+        </div>
+      {% endfor %}
+    </div>
+  </article>
+
+  <article class="panel reveal" data-delay="160" data-aos="fade-left">
+    <h2 class="panel-title">Recent Incidents / Reliability Work</h2>
+    <div class="space-y-3">
+      {% for entry in incidents %}
+        <div class="service-row spotlight-card">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="font-semibold">{{ entry.metadata.title }}</h3>
+            <span class="chip chip-severity-{{ entry.metadata.severity }}">{{ entry.metadata.severity }}</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-300">{{ entry.metadata.date }} · {{ entry.metadata.symptom }}</p>
+          <a class="inline-link mt-2 inline-block" href="/incidents">Read response →</a>
+        </div>
+      {% endfor %}
+    </div>
+  </article>
+</section>
+
+<section id="contact" class="mt-12 panel reveal" data-aos="fade-up">
+  <p class="section-kicker">Contact</p>
+  <h2 class="page-title">Let’s Build Something Reliable</h2>
+  <div class="section-divider"></div>
+  <p class="page-subtitle">
+    Open to Platform Engineering and DevOps opportunities. Happy to discuss reliability, GitOps, cloud automation, and scaling systems.
+  </p>
+  <div class="mt-6 flex flex-wrap gap-3">
+    <a class="cta-btn cta-primary" href="mailto:{{ profile.email }}">Email Me</a>
+    <a class="cta-btn" href="{{ profile.linkedin }}" target="_blank" rel="noreferrer">LinkedIn</a>
+    <a class="cta-btn" href="{{ profile.github }}" target="_blank" rel="noreferrer">GitHub</a>
+    <a class="cta-btn" href="/projects">Project Library</a>
+  </div>
+</section>
+{% endblock %}

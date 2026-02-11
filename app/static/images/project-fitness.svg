@@ -1,0 +1,17 @@
+<svg width="800" height="450" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="450" fill="url(#g)"/>
+  <rect x="90" y="75" width="620" height="300" rx="20" fill="#0F172A" stroke="#34D399" stroke-opacity="0.45"/>
+  <rect x="130" y="120" width="170" height="210" rx="12" fill="#111827"/>
+  <rect x="320" y="120" width="170" height="210" rx="12" fill="#111827"/>
+  <rect x="510" y="120" width="170" height="210" rx="12" fill="#111827"/>
+  <text x="155" y="168" fill="#6EE7B7" font-family="IBM Plex Sans, sans-serif" font-size="18">Workouts</text>
+  <text x="355" y="168" fill="#6EE7B7" font-family="IBM Plex Sans, sans-serif" font-size="18">Meals</text>
+  <text x="540" y="168" fill="#6EE7B7" font-family="IBM Plex Sans, sans-serif" font-size="18">Chat</text>
+  <text x="113" y="365" fill="#D1FAE5" font-family="IBM Plex Sans, sans-serif" font-size="26">React • Node.js • MongoDB</text>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#052E2B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+</svg>

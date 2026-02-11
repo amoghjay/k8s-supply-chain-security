@@ -1,0 +1,21 @@
+<svg width="800" height="450" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="450" fill="url(#g)"/>
+  <rect x="65" y="180" width="140" height="80" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.5"/>
+  <rect x="245" y="180" width="140" height="80" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.5"/>
+  <rect x="425" y="180" width="140" height="80" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.5"/>
+  <rect x="605" y="180" width="140" height="80" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.5"/>
+  <path d="M205 220H245" stroke="#67E8F9" stroke-width="4"/>
+  <path d="M385 220H425" stroke="#67E8F9" stroke-width="4"/>
+  <path d="M565 220H605" stroke="#67E8F9" stroke-width="4"/>
+  <text x="82" y="228" fill="#E2E8F0" font-family="IBM Plex Sans, sans-serif" font-size="20">Commit</text>
+  <text x="270" y="228" fill="#E2E8F0" font-family="IBM Plex Sans, sans-serif" font-size="20">Build</text>
+  <text x="445" y="228" fill="#E2E8F0" font-family="IBM Plex Sans, sans-serif" font-size="20">Promote</text>
+  <text x="632" y="228" fill="#E2E8F0" font-family="IBM Plex Sans, sans-serif" font-size="20">Observe</text>
+  <text x="70" y="340" fill="#BAE6FD" font-family="IBM Plex Sans, sans-serif" font-size="30">GitOps Command Flow</text>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#1E3A8A"/>
+    </linearGradient>
+  </defs>
+</svg>

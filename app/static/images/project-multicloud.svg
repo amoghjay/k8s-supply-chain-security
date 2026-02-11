@@ -1,0 +1,15 @@
+<svg width="800" height="450" viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="450" fill="url(#g)"/>
+  <rect x="70" y="95" width="300" height="200" rx="18" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <rect x="430" y="155" width="300" height="200" rx="18" fill="#0F172A" stroke="#22D3EE" stroke-opacity="0.45"/>
+  <path d="M370 195C415 195 415 255 430 255" stroke="#7DD3FC" stroke-width="4" stroke-dasharray="8 8"/>
+  <text x="96" y="145" fill="#93C5FD" font-family="IBM Plex Sans, sans-serif" font-size="30">AWS</text>
+  <text x="458" y="205" fill="#67E8F9" font-family="IBM Plex Sans, sans-serif" font-size="30">GCP</text>
+  <text x="90" y="340" fill="#E2E8F0" font-family="IBM Plex Sans, sans-serif" font-size="24">FastAPI • Terraform • CI</text>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#0E7490"/>
+    </linearGradient>
+  </defs>
+</svg>

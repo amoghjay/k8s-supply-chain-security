@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-shell">
+  <p class="section-kicker">About</p>
+  <h2 class="page-title">About Me</h2>
+  <div class="section-divider"></div>
+  <p class="page-subtitle">
+    Platform and DevOps engineer focused on Kubernetes reliability, GitOps delivery,
+    cloud automation, and measurable production outcomes.
+  </p>
+  <div class="grid gap-5 md:grid-cols-2">
+    <div class="friendly-card spotlight-card reveal">
+      <h3 class="font-semibold">Core Tooling</h3>
+      <p class="mt-2 leading-7 text-slate-300">
+        Kubernetes, Terraform, GitHub Actions, ArgoCD, FastAPI, Python, GCP, AWS.
+      </p>
+    </div>
+    <div class="friendly-card spotlight-card reveal" data-delay="80">
+      <h3 class="font-semibold">Contact</h3>
+      <ul class="mt-2 space-y-2 text-slate-300">
+        <li>Email: {{ profile.email }}</li>
+        <li>LinkedIn: {{ profile.linkedin }}</li>
+        <li>GitHub: {{ profile.github }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mt-10">
+    <p class="section-kicker">Core Technologies</p>
+    <div class="section-divider"></div>
+    <div class="stack-groups">
+      {% for group in tech_stack_groups %}
+        {% set group_idx = loop.index0 %}
+        <div class="stack-group">
+          <p class="stack-group-label">{{ group.label }}</p>
+          <div class="logo-grid">
+            {% for logo in group["items"] %}
+              <div class="logo-card spotlight-card" data-aos="fade-up" data-aos-delay="{{ (loop.index0 + (group_idx * 2)) * 20 }}">
+                <img src="{{ logo.src }}" alt="{{ logo.name }} logo" loading="lazy" class="logo-img">
+                <p class="logo-name">{{ logo.name }}</p>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

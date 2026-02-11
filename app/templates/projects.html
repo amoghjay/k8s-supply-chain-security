@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-shell" data-aos="fade-up">
+  <p class="section-kicker">Projects</p>
+  <h2 class="page-title flex items-center gap-3">
+    <i data-lucide="folder-kanban" class="h-8 w-8 text-cyan-300"></i>
+    <span>Project Showcase</span>
+  </h2>
+  <div class="section-divider"></div>
+  <p class="page-subtitle">A mix of platform engineering and product-focused builds. Placeholders are ready for your final links/screenshots.</p>
+
+  <div class="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+    {% for entry in entries %}
+      <article class="project-card reveal spotlight-card" data-delay="{{ loop.index0 * 60 }}">
+        <img src="{{ entry.metadata.image }}" alt="{{ entry.metadata.title }} preview" class="project-image">
+        <div class="p-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-semibold">{{ entry.metadata.title }}</h3>
+            <span class="chip">{{ entry.metadata.status }}</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">{{ entry.metadata.summary }}</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {% for tool in entry.metadata.tech %}
+              <span class="chip">{{ tool }}</span>
+            {% endfor %}
+          </div>
+          <div class="mt-4 flex gap-3">
+            <a class="cta-btn cta-primary" href="{{ entry.metadata.github }}" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="cta-btn" href="{{ entry.metadata.demo }}" target="_blank" rel="noreferrer">Live Demo</a>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

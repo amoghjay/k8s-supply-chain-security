@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-shell" data-aos="fade-up">
+  <p class="section-kicker">Architecture</p>
+  <h2 class="page-title flex items-center gap-3">
+    <i data-lucide="waypoints" class="h-8 w-8 text-cyan-300"></i>
+    <span>Architecture Blueprint</span>
+  </h2>
+  <div class="section-divider"></div>
+  <p class="page-subtitle">
+      Delivery topology from commit to production with GitOps-driven promotions.
+  </p>
+
+  <div class="arch-steps arch-steps-animated" data-aos="fade-up" data-aos-delay="80">
+    <div class="arch-step"><i data-lucide="git-commit-horizontal" class="h-4 w-4 text-cyan-300"></i><span>Commit</span></div>
+    <div class="arch-step"><i data-lucide="shield-check" class="h-4 w-4 text-cyan-300"></i><span>Validate</span></div>
+    <div class="arch-step"><i data-lucide="package-check" class="h-4 w-4 text-cyan-300"></i><span>Build</span></div>
+    <div class="arch-step"><i data-lucide="git-branch-plus" class="h-4 w-4 text-cyan-300"></i><span>Promote</span></div>
+    <div class="arch-step"><i data-lucide="rocket" class="h-4 w-4 text-cyan-300"></i><span>Deploy</span></div>
+    <div class="arch-step"><i data-lucide="activity" class="h-4 w-4 text-cyan-300"></i><span>Observe</span></div>
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-3 mt-6">
+  <article class="panel reveal lg:col-span-2" data-aos="fade-right">
+    <div class="rounded-lg border border-slate-800 bg-slate-900/70 p-5">
+      <div class="mermaid">
+{{ mermaid_diagram }}
+      </div>
+    </div>
+    <div class="arch-tools mt-4">
+      <div class="arch-tool"><i data-lucide="workflow"></i><span>GitHub Actions</span></div>
+      <div class="arch-tool"><i data-lucide="git-merge"></i><span>Kargo</span></div>
+      <div class="arch-tool"><i data-lucide="refresh-ccw"></i><span>ArgoCD</span></div>
+      <div class="arch-tool"><i data-lucide="boxes"></i><span>Kubernetes</span></div>
+      <div class="arch-tool"><i data-lucide="line-chart"></i><span>Prometheus</span></div>
+      <div class="arch-tool"><i data-lucide="bar-chart-3"></i><span>Grafana</span></div>
+    </div>
+  </article>
+
+  <article class="panel reveal" data-delay="80" data-aos="fade-left">
+    <h2 class="panel-title">Environment Summary</h2>
+    <div class="space-y-3">
+      {% for env in env_health %}
+        <div class="service-row">
+          <div class="flex items-center justify-between gap-3">
+            <span class="font-medium capitalize">{{ env.name }}</span>
+            <span class="chip chip-{{ env.status }}">{{ env.status }}</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-300">{{ env.release }} · {{ env.sync }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </article>
+  </div>
+</section>
+{% endblock %}

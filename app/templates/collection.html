@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+{% set descriptions = {
+  'services': 'Key platform capabilities and delivery improvements from production work.',
+  'incidents': 'Reliability incident narratives focused on diagnosis, mitigation, and prevention.',
+  'deployments': 'Delivery pipeline patterns, promotion flow, and release traceability notes.',
+  'runbooks': 'Operational checklists and repeatable response playbooks.'
+} %}
+<section class="page-shell" data-aos="fade-up" data-aos-duration="700">
+  {% set section_icons = {
+    'services': 'server-cog',
+    'incidents': 'triangle-alert',
+    'deployments': 'git-branch-plus',
+    'runbooks': 'book-check'
+  } %}
+  <p class="section-kicker capitalize">{{ active_page }}</p>
+  <h2 class="page-title capitalize flex items-center gap-3">
+    <i data-lucide="{{ section_icons.get(active_page, 'layout-grid') }}" class="h-8 w-8 text-cyan-300"></i>
+    <span>{{ active_page }} Library</span>
+  </h2>
+  <div class="section-divider"></div>
+  <p class="page-subtitle">{{ descriptions.get(active_page, 'Structured portfolio records.') }}</p>
+  <div class="library-list">
+    {% for entry in entries %}
+      <article class="library-card reveal spotlight-card" data-delay="{{ loop.index0 * 45 }}" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 60 }}">
+        <div class="library-head">
+          <h3 class="library-title flex items-center gap-3">
+            <i data-lucide="{{ entry.metadata.icon or section_icons.get(active_page, 'circle') }}" class="h-6 w-6 text-cyan-300"></i>
+            <span>{{ entry.metadata.title }}</span>
+          </h3>
+          {% if entry.metadata.status %}
+            <span class="chip chip-info">{{ entry.metadata.status }}</span>
+          {% elif entry.metadata.severity %}
+            <span class="chip chip-severity-{{ entry.metadata.severity }}">{{ entry.metadata.severity }}</span>
+          {% endif %}
+        </div>
+        <div class="library-body">
+          {% if entry.metadata.summary %}
+            <p class="entry-summary">{{ entry.metadata.summary }}</p>
+          {% endif %}
+          {% if entry.metadata.problem or entry.metadata.action or entry.metadata.outcome %}
+            <div class="story-grid">
+              {% if entry.metadata.problem %}
+                <div class="story-box">
+                  <p class="story-label">Problem</p>
+                  <p class="story-text">{{ entry.metadata.problem }}</p>
+                </div>
+              {% endif %}
+              {% if entry.metadata.action %}
+                <div class="story-box">
+                  <p class="story-label">Action</p>
+                  <p class="story-text">{{ entry.metadata.action }}</p>
+                </div>
+              {% endif %}
+              {% if entry.metadata.outcome %}
+                <div class="story-box">
+                  <p class="story-label">Outcome</p>
+                  <p class="story-text">{{ entry.metadata.outcome }}</p>
+                </div>
+              {% endif %}
+            </div>
+          {% endif %}
+          {% if entry.metadata.tools %}
+            <div class="tech-pills">
+              {% for tool in entry.metadata.tools %}
+                <span class="chip chip-info">{{ tool }}</span>
+              {% endfor %}
+            </div>
+          {% endif %}
+          {% if entry.metadata.github or entry.metadata.demo %}
+            <div class="entry-actions">
+              {% if entry.metadata.github %}
+                <a class="cta-btn" href="{{ entry.metadata.github }}" target="_blank" rel="noreferrer">GitHub ↗</a>
+              {% endif %}
+              {% if entry.metadata.demo %}
+                <a class="cta-btn" href="{{ entry.metadata.demo }}" target="_blank" rel="noreferrer">Live demo ↗</a>
+              {% endif %}
+            </div>
+          {% endif %}
+          {% if entry.body_html %}
+            <div class="entry-content">{{ entry.body_html | safe }}</div>
+          {% endif %}
+          </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
